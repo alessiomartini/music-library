@@ -88,6 +88,7 @@ Spelling of transposed keys: the target key now decides (majors F, Sib, Mib, Lab
 Long design document (music representation, rendering, transposition, vocal range): [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ## Log
+- 2026-12-22: 🤖 CLAUDE.md rewritten as short bullet rules, one per line
 - 2026-11-21: 🤖 ROADMAP translated to English (language rule: projects in English or bilingual EN/IT). 🤖 direct YouTube links for the original (430 songs out of 2009, generated file + fallback to search, resumable `fetch:youtube-direct` script; rule extended to «Official» uploads on label channels, excluding talks/interviews); verified Roberto Colella's cover, already present; 🤖 key estimator from the chords (`estimateKeyFromChords`, 24 keys) with tests, used in `npm run validate` as a check (it does not replace the curated key) 🤖 analysed the key/capo mismatch of «E cerca 'e me capi» (score in D, metadata Bb capo 1): ambiguous without the recording, data unchanged, item left open.
 - 2026-11-14: 🤖 vocal range histogram: by default only «share of the singing time», «share of the sung notes» with an optional checkbox; more compact score (scale 0.85, text on one line below the lowest note, without «Tempo ♩ = N» among the piece data; Key and chords were not stuck at the top: verified, no `sticky`); verified that the «History & trivia» section (Wikipedia, CC BY-SA, hidden without data) already exists for 1243 songs: item ticked
 - 2026-11-14: notes from the site brought into the ROADMAP
