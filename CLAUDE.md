@@ -1,120 +1,38 @@
-# Claude Code instructions
+# CLAUDE.md
 
-## Project
+Static React/TypeScript song library on GitHub Pages. Today it is based on chords and lyrics; it is moving to a
+normalized symbolic score.
 
-Static React/TypeScript `music-library` application deployed to GitHub Pages.
+## Sources of truth
+- Current behaviour: the code and `README.md`.
+- Long-term design: `docs/DESIGN.md`. Its planned features do not exist yet.
 
-The current implementation is a chord/lyrics-oriented song library. The
-project is planned to migrate toward a normalized symbolic score
-representation. The detailed architecture and roadmap are documented in
-[`docs/DESIGN.md`](docs/DESIGN.md).
+## How to work
+- Do only the chunk Alessio asked for, then stop. Do not start later roadmap phases.
+- Migration order: foundation → one song → three songs → all songs → offline audio transcription.
+- Do not settle an **OPEN QUESTION** of `docs/DESIGN.md` on your own: ask.
+- If you find another problem, fix it only if the chunk needs it; otherwise report it.
+- If the chunk replaces the old data model, do not keep the old one for compatibility.
+- No unnecessary rewrites and no special cases for single songs.
+- At the end report: files changed, what works, results of tests/build/lint/validate, known issues, open questions.
 
-## Source of truth
+## Architecture (decided)
+- The site stays static. Transcription, source separation and ML stay outside the browser.
+- Published scores are normalized JSON; at runtime they use the TypeScript `Score` model.
+- Audio recordings are the main source of new scores. MusicXML is optional and offline.
+- Harmony is a separate timed layer, never a `ScorePart`. Parts and harmony share one timeline.
+- Voice, bass and instruments are explicit parts.
+- Lyrics are attached to vocal notes (syllables, melisma, several lines, several elements, elision).
+- Reuse the existing music-theory code.
 
-For current behavior, inspect the actual source code and `README.md`.
+## Music data
+- Musical correctness counts as much as code: check pitches, timing, measures, lyrics, harmony, parts and transposition.
+- Do not change other songs, and do not convert all songs unless Alessio asks.
+- Media: one `original` and zero or more `covers`. Each item is one recording with one URL.
+- Never store iframe HTML. If a player cannot be embedded, show a normal link. Spotify is not embedded.
+- Do not commit ML models, audio or MusicXML working files unless Alessio asks.
 
-For the long-term design, use `docs/DESIGN.md`. Do not treat
-planned features as already implemented.
-
-## Implementation workflow
-
-Implement the project incrementally in small, independently verifiable
-chunks. A session must implement only the chunk explicitly requested by the
-user; do not proactively implement later roadmap phases.
-
-Do not silently resolve decisions still marked as **OPEN QUESTION** in the
-future architecture. When a current chunk exposes a problem, fix it only if
-necessary for that chunk; otherwise report it and stop.
-
-The intended migration sequence is:
-
-```text
-foundation
-→ one-song vertical slice
-→ three-song validation
-→ all-song migration
-→ audio-first offline transcription pipeline
-```
-
-## Architecture rules
-
-Preserve these established decisions:
-
-- The web application remains static.
-- Normalized JSON is the published score format in the web repository.
-- Audio recordings are the primary offline source for new score curation.
-- MusicXML is an optional offline source, authoring, inspection, and
-  interchange format.
-- The runtime application uses a normalized TypeScript `Score` model.
-- Harmony is an independent timed layer, never a `ScorePart`.
-- All score parts and harmony events share one musical timeline.
-- Voice, bass, and instrumental material are explicit musical parts.
-- Lyrics are associated with vocal notes and support the decided
-  syllabification, melisma, multiple-line, multiple-element, and elision
-  semantics.
-- Heavy audio transcription, source separation, and ML processing stay outside
-  the browser.
-- Reuse existing music-theory logic where appropriate.
-
-Do not preserve the legacy music-data model merely for compatibility when the
-requested migration chunk explicitly replaces it. Avoid unnecessary rewrites
-and song-specific special cases.
-
-## Verification
-
-After relevant changes run `npm run build`, `npm run lint`, `npm run validate` and the relevant unit or integration tests. Fix failures that belong to the current chunk; report pre-existing failures separately. For UI changes inspect the affected flow with `npm run dev`.
-
-## Music-data changes
-
-Treat musical correctness as seriously as software correctness. When changing
-score data, verify pitches, timing, measures, lyrics, harmony, part
-assignment, and transposition behavior.
-
-Do not silently alter unrelated song data or mass-convert all songs without an
-explicit migration request.
-
-## External media
-
-The planned media model is:
-
-```text
-song
-└── media
-    ├── original: one recording
-    └── covers: zero or more recordings
-```
-
-Each media item represents exactly one recording and exactly one external URL.
-Do not store raw iframe HTML in song data. Embedded playback is
-provider-dependent and should gracefully fall back to a normal external link.
-Spotify is not an embedded-player requirement.
-
-## Files and dependencies
-
-Do not commit large ML models, audio files, or local MusicXML working files to the web repository unless explicitly requested.
-
-## Completion report
-
-At the end of every chunk, report:
-
-```text
-CHUNK:
-STATUS:
-
-FILES CHANGED:
-
-IMPLEMENTED:
-
-TESTS RUN:
-
-BUILD:
-LINT:
-VALIDATE:
-
-KNOWN ISSUES:
-
-ARCHITECTURAL DECISIONS / OPEN QUESTIONS:
-```
-
-Do not claim completion if relevant verification fails. After completing the
-requested chunk, stop and wait for the next explicit instruction.
+## Checks
+- Run `npm run build`, `npm run lint`, `npm run validate` and the relevant tests.
+- For UI changes look at the page with `npm run dev`.
+- Fix failures caused by the chunk; report older ones separately. Never say "done" if a check fails.
