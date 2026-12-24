@@ -7,10 +7,12 @@
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest">
     <meta name="theme-color" content="#7B2FD0">
     <title>Song Library</title>
+    <script src="%BASE_URL%theme.js?v=1" data-site="music-library"></script>
   </head>
   <body>
     <div id="root"></div>
-    <script src="%BASE_URL%notes-widget.js?v=4" data-site="music-library" data-legacy="feedback-notes"></script>
+    <button type="button" class="theme-btn" data-theme-toggle aria-label="Light or dark theme" title="Light or dark theme">◐</button>
+    <script src="%BASE_URL%notes-widget.js?v=7" data-site="music-library" data-legacy="feedback-notes"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
