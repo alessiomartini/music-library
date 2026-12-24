@@ -1,26 +1,31 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --bg-alt: #faf9f7;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --chord: #aa3bff;
-  --melody-color: #08060d;
-  --bass-color: #b45309;
+/* Tokens are repeated on the boxes with a fixed theme: the build lowers light-dark(), which then
+   resolves where the variable is declared, not where it is used. */
+:root,
+.score-viewer {
+  --text: light-dark(#6b6375, #a8a1b3);
+  --text-h: light-dark(#08060d, #f1eef6);
+  --bg: light-dark(#fff, #141218);
+  --bg-alt: light-dark(#faf9f7, #1d1a23);
+  --border: light-dark(#e5e4e7, #37323f);
+  --code-bg: light-dark(#f4f3ec, #221f29);
+  --accent: light-dark(#aa3bff, #c792ff);
+  --accent-bg: light-dark(rgba(170, 59, 255, 0.1), rgba(199, 146, 255, 0.16));
+  --accent-border: light-dark(rgba(170, 59, 255, 0.5), rgba(199, 146, 255, 0.5));
+  --chord: light-dark(#aa3bff, #c792ff);
+  --melody-color: light-dark(#08060d, #f1eef6);
+  --bass-color: light-dark(#b45309, #f0a04b);
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
+}
 
+:root {
   font: 17px/145% var(--sans);
   letter-spacing: 0.1px;
-  color-scheme: light;
+  color-scheme: light dark;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -28,6 +33,9 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 * {
   box-sizing: border-box;
@@ -162,7 +170,7 @@ select, textarea, input {
   padding: 0 6px;
   border-radius: 11px;
   background: var(--accent);
-  color: #fff;
+  color: light-dark(#fff, #1a1024);
   font-size: 12px;
   font-weight: 700;
   align-self: center;
@@ -668,3 +676,12 @@ select, textarea, input {
   font-weight: 600;
   color: var(--text-h);
 }
+
+/* Theme toggle (theme.js, copied from site-notes/widget) */
+.theme-btn { font: inherit; font-size: 1rem; line-height: 1; padding: .4rem .55rem; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }
+.theme-btn:hover { border-color: var(--accent); }
+.theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-btn { position: absolute; top: 12px; right: 12px; }
+
+/* VexFlow draws black notation: the score stays on white paper in both themes. */
+.score-viewer { color-scheme: light; background: var(--bg); color: var(--text); border-radius: 8px; }
