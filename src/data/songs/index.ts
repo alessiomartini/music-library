@@ -14,6 +14,7 @@ import { youtubeLink } from '../../lib/youtubeLink';
 import { spotifyLinks, spotifySongs } from './spotify';
 import { songKeys } from './keys';
 import { originals } from './originals';
+import { originalTitles } from './originalTitles';
 import { songInfo } from './songInfo';
 import { youtubeCovers } from './youtubeCovers';
 import { attachYoutubeCovers } from '../../lib/youtubeCovers';
@@ -96,7 +97,8 @@ function withLinks(song: Song): Song {
   const keyEstimate = s.originalKey ? undefined : songKeys[s.slug];
   const years = (liked ?? []).map((v) => v.year).filter((y): y is number => !!y);
   const year = s.year ?? (years.length ? Math.min(...years) : undefined);
-  return { ...s, links, ...(albumImage && { albumImage }), ...(keyEstimate && { keyEstimate }), ...(year && { year }) };
+  const originalTitle = originalTitles[s.slug];
+  return { ...s, links, ...(originalTitle && { originalTitle }), ...(albumImage && { albumImage }), ...(keyEstimate && { keyEstimate }), ...(year && { year }) };
 }
 
 const words = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2);

@@ -94,7 +94,8 @@ function SongPageContent({ slug }: { slug?: string }) {
           </a>
         )}
         <div>
-          <h1>{song.title}</h1>
+          <h1>{song.originalTitle ?? song.title}</h1>
+          {song.originalTitle && <p className="song-title-translated">{song.title}</p>}
           <p className="song-meta">
             {song.artist}
             {song.composer ? ` · written by ${song.composer}` : ''}

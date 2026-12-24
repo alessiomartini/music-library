@@ -64,6 +64,8 @@ export interface Translation {
 export interface Song {
   slug: string;
   title: string;
+  /** Title in the original language, when `title` is a translation. */
+  originalTitle?: string;
   artist: string;
   composer?: string;
   /** Home key, English spelling, e.g. "G", "Eb", "Dm". */
