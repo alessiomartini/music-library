@@ -157,6 +157,14 @@ select, textarea, input {
   font-size: 17px;
 }
 
+.song-title-translated {
+  display: block;
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
 .song-artist {
   color: var(--text);
 }

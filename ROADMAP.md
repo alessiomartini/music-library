@@ -88,6 +88,7 @@ Spelling of transposed keys: the target key now decides (majors F, Sib, Mib, Lab
 Long design document (music representation, rendering, transposition, vocal range): [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ## Log
+- 2026-12-24: 🤖 23 songs and pieces listed under a translated title show the original title first (`originalTitles.ts`)
 - 2026-12-24: light/dark button (`theme.js` from site-notes, follows the system at first), scores stay on white paper; note widget 2.1: only the Feedback button stays on the page, the links to the personal site are inside its panel
 - 2026-12-22: 🤖 CLAUDE.md rewritten as short bullet rules, one per line
 - 2026-11-21: 🤖 ROADMAP translated to English (language rule: projects in English or bilingual EN/IT). 🤖 direct YouTube links for the original (430 songs out of 2009, generated file + fallback to search, resumable `fetch:youtube-direct` script; rule extended to «Official» uploads on label channels, excluding talks/interviews); verified Roberto Colella's cover, already present; 🤖 key estimator from the chords (`estimateKeyFromChords`, 24 keys) with tests, used in `npm run validate` as a check (it does not replace the curated key) 🤖 analysed the key/capo mismatch of «E cerca 'e me capi» (score in D, metadata Bb capo 1): ambiguous without the recording, data unchanged, item left open.

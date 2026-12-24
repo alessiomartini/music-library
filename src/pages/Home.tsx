@@ -28,7 +28,10 @@ function SongRow({ song }: { song: Song }) {
   return (
     <li>
       <Link to={`/songs/${song.slug}`} className="song-list-item">
-        <span className="song-title">{song.title}</span>
+        <span className="song-title">
+          {song.originalTitle ?? song.title}
+          {song.originalTitle && <span className="song-title-translated">{song.title}</span>}
+        </span>
         <span className="song-artist">{song.artist}</span>
         {coverCount(song) > 0 && (
           <span className="version-badge" title={`${coverCount(song)} covers`}>
@@ -68,7 +71,7 @@ export function Home() {
   const shown = songs.filter(
     (s) =>
       keep(s) &&
-      (!q || [s.title, s.artist, ...(s.translations ?? []).flatMap((t) => [t.title, t.artist])].join(' ').toLowerCase().includes(q)),
+      (!q || [s.title, s.originalTitle ?? '', s.artist, ...(s.translations ?? []).flatMap((t) => [t.title, t.artist])].join(' ').toLowerCase().includes(q)),
   ).sort((a, b) => key(b) - key(a) || a.title.localeCompare(b.title));
 
   const group = (names: (s: Song) => string[]) => {
